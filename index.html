@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Презентация ООО СерверГид</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; overflow: hidden; cursor: pointer; background: #1a1a1a; color: white; }
+        
+        /* Слайды */
+        .slide { width: 100vw; height: 100vh; position: absolute; opacity: 0; transform: translateY(20px); transition: all 0.7s ease-out; }
+        .slide.active { opacity: 1; transform: translateY(0); z-index: 10; }
+        
+        /* Фон и затемнение */
+        .slide-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+        .slide::before { 
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; 
+            background: linear-gradient(135deg, rgba(20, 10, 0, 0.9) 0%, rgba(40, 20, 0, 0.6) 100%); 
+        }
+
+        /* Контент */
+        .content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 100px; }
+        
+        h1 { font-size: 5.5em; font-weight: 900; margin-bottom: 20px; color: #fb923c; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        h2 { font-size: 3.5em; color: #f97316; margin-bottom: 40px; text-transform: uppercase; letter-spacing: -1px; }
+        
+        p, li { font-size: 1.8em; color: #eee; margin-bottom: 25px; line-height: 1.4; text-shadow: 1px 1px 5px rgba(0,0,0,0.8); }
+        
+        ul { list-style: none; }
+        li { padding-left: 50px; position: relative; }
+        li::before { content: '●'; position: absolute; left: 0; color: #f97316; font-size: 1.2em; }
+        
+        .highlight { color: #fbbf24; font-weight: 700; }
+
+        /* Таблицы в оранжевом стиле */
+        table { width: 100%; border-collapse: collapse; margin-top: 30px; font-size: 1.3em; }
+        th { border-bottom: 3px solid #f97316; color: #fb923c; padding: 20px; text-align: left; text-transform: uppercase; font-size: 0.8em; }
+        td { padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        tr:last-child td { font-weight: 800; color: #fbbf24; border-bottom: none; }
+
+        /* Счетчики и статика */
+        .slide-number { position: absolute; bottom: 50px; right: 60px; color: rgba(249, 115, 22, 0.5); font-size: 1.3em; z-index: 3; }
+        
+        .stats-row { display: flex; gap: 50px; margin-top: 50px; }
+        .stat-item { flex: 1; }
+        .stat-val { font-size: 4em; font-weight: 900; color: #f97316; display: block; }
+        .stat-desc { font-size: 1.4em; color: #aaa; }
+
+        /* Контакты */
+        .contact-box { margin-top: 50px; }
+        .contact-line { font-size: 2.5em; margin-bottom: 30px; display: flex; align-items: center; gap: 30px; }
+        .contact-label { color: #f97316; font-weight: 800; min-width: 100px; }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Слайд 1 -->
+        <div class="slide active">
+            <div class="content" style="text-align: center;">
+                <h1>ООО «СерверГид»</h1>
+                <p style="font-size: 2.8em; color: #aaa; margin-top: 20px;">ИТ-Инфраструктура современного интернет-магазина</p>
+                <div style="width: 150px; height: 5px; background: #f97316; margin: 50px auto;"></div>
+                <p style="letter-spacing: 5px;">САНКТ-ПЕТЕРБУРГ</p>
+            </div>
+            <div class="slide-number">1 / 15</div>
+        </div>
+
+        <!-- Слайд 2 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Деятельность компании</h2>
+                <p>ООО «СерверГид» специализируется на продаже <span class="highlight">серверного оборудования</span> и сетевых решений. Мы обеспечиваем полный цикл: от подбора комплектующих до финальной настройки и отгрузки.</p>
+                <ul>
+                    <li>Розничная и оптовая торговля серверным оборудованием.</li>
+                    <li>Индивидуальная сборка и стресс-тестирование систем.</li>
+                    <li>Профессиональный ИТ-консалтинг.</li>
+                    <li>Организация логистики по всей территории РФ.</li>
+                </ul>
+            </div>
+            <div class="slide-number">2 / 15</div>
+        </div>
+
+        <!-- Слайд 3 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Масштаб проекта</h2>
+                <div class="stats-row">
+                    <div class="stat-item"><span class="stat-val">10</span><span class="stat-desc">Сотрудников в штате</span></div>
+                    <div class="stat-item"><span class="stat-val">3.97М ₽</span><span class="stat-desc">Инвестиции (CAPEX)</span></div>
+                    <div class="stat-item"><span class="stat-val">953К ₽</span><span class="stat-desc">Расходы в месяц</span></div>
+                </div>
+            </div>
+            <div class="slide-number">3 / 15</div>
+        </div>
+
+        <!-- Слайд 4 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Персонал</h2>
+                <table>
+                    <tr><th>Должность</th><th>Кол-во</th><th>Зарплата (руб)</th></tr>
+                    <tr><td>Генеральный директор</td><td>1</td><td>160 000</td></tr>
+                    <tr><td>Главный бухгалтер</td><td>1</td><td>95 000</td></tr>
+                    <tr><td>Системный администратор</td><td>1</td><td>100 000</td></tr>
+                    <tr><td>Менеджеры по продажам</td><td>3</td><td>255 000</td></tr>
+                    <tr><td>Технический отдел и склад</td><td>4</td><td>315 000</td></tr>
+                    <tr><td><strong>ИТОГО</strong></td><td><strong>10</strong></td><td><strong>925 000</strong></td></tr>
+                </table>
+            </div>
+            <div class="slide-number">4 / 15</div>
+        </div>
+
+        <!-- Слайд 5 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Вычислительная техника</h2>
+                <p>Для работы с тяжелыми базами данных и конфигураторами выбраны решения топ-уровня:</p>
+                <table>
+                    <tr><th>Конфигурация</th><th>База</th><th>Сумма</th></tr>
+                    <tr><td>Тяжелый люкс (2 шт.)</td><td>i9-14900KS / 128GB / RTX 5090</td><td>2 565 778 ₽</td></tr>
+                    <tr><td>Office (8 шт.)</td><td>i3-14100 / 4GB / 1TB HDD</td><td>511 808 ₽</td></tr>
+                    <tr><td><strong>ВСЕГО ЗА ПК</strong></td><td></td><td><strong>3 077 586 ₽</strong></td></tr>
+                </table>
+            </div>
+            <div class="slide-number">5 / 15</div>
+        </div>
+
+        <!-- Слайд 6 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Офисная оргтехника</h2>
+                <ul>
+                    <li>Сетевое МФУ <span class="highlight">HP LaserJet Pro</span> для общих задач.</li>
+                    <li>Дополнительное МФУ Pantum для нужд бухгалтерии.</li>
+                    <li>Принтер этикеток <span class="highlight">Xprinter</span> для маркировки заказов.</li>
+                    <li>Скоростной сканер Brother и проектор для презентаций.</li>
+                    <li>IP-телефоны Grandstream на каждом рабочем месте.</li>
+                </ul>
+                <p style="margin-top: 30px;">Итого на оргтехнику: <span class="highlight">153 287 ₽</span></p>
+            </div>
+            <div class="slide-number">6 / 15</div>
+        </div>
+
+        <!-- Слайд 7 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Программная среда</h2>
+                <table>
+                    <tr><th>ПО</th><th>Назначение</th><th>Стоимость</th></tr>
+                    <tr><td>Windows 11 Pro</td><td>Операционная система</td><td>185 000 ₽</td></tr>
+                    <tr><td>MS Office 2021</td><td>Офисный пакет</td><td>240 000 ₽</td></tr>
+                    <tr><td>1С:Управление торговлей</td><td>Складской учет</td><td>28 200 ₽</td></tr>
+                    <tr><td>Битрикс24</td><td>CRM система</td><td>71 880 ₽</td></tr>
+                    <tr><td><strong>ИТОГО ПО</strong></td><td></td><td><strong>557 580 ₽</strong></td></tr>
+                </table>
+            </div>
+            <div class="slide-number">7 / 15</div>
+        </div>
+
+        <!-- Слайд 8 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Сетевая инфраструктура</h2>
+                <p>Сеть построена на базе профессионального оборудования в 19" шкафу.</p>
+                <ul>
+                    <li>Кабельная система: <strong>913 метр</strong> витой пары Cat.6.</li>
+                    <li>Две подсети (VLAN) для разделения данных и голоса.</li>
+                    <li>Гигабитные коммутаторы с поддержкой <span class="highlight">PoE</span>.</li>
+                    <li>Бесперебойное питание всей активной сети через ИБП.</li>
+                </ul>
+            </div>
+            <div class="slide-number">8 / 15</div>
+        </div>
+
+       <!-- Слайд 9: IP Адресация -->
+        <div class="slide">
+            <div class="content">
+                <h2>Архитектура IP-адресации</h2>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-val" style="font-size: 3.5em;">192.168.10.x</span>
+                        <span class="stat-desc">Сеть ПК и принтеров</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-val" style="font-size: 3.5em;">192.168.20.x</span>
+                        <span class="stat-desc">Сеть телефонии (VLAN)</span>
+                    </div>
+                </div>
+                <p style="margin-top: 50px; font-size: 1.6em;">Разделение трафика позволяет обеспечить <span class="highlight">высокое качество связи</span> без задержек при работе с клиентами.</p>
+            </div>
+            <div class="slide-number">9 / 15</div>
+        </div>
+
+
+        <!-- Слайд 10 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Структура инвестиций (CAPEX)</h2>
+                <div class="stats-row">
+                    <div class="stat-item"><span class="stat-val">77%</span><span class="stat-desc">Компьютеры</span></div>
+                    <div class="stat-item"><span class="stat-val">14%</span><span class="stat-desc">Лицензии ПО</span></div>
+                    <div class="stat-item"><span class="stat-val">9%</span><span class="stat-desc">Сеть и Оргтехника</span></div>
+                </div>
+                <h2 style="margin-top: 60px; color: white;">ОБЩАЯ СУММА: <span class="highlight">3 968 103 ₽</span></h2>
+            </div>
+            <div class="slide-number">10 / 15</div>
+        </div>
+
+        <!-- Слайд 11 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Окупаемость бизнеса</h2>
+                <ul>
+                    <li>Оборот в месяц: <strong>6 000 000 — 9 000 000 ₽</strong>.</li>
+                    <li>Маржинальность: <strong>20 — 25%</strong>.</li>
+                    <li>Чистая прибыль: <strong>~546К — 1.2М ₽/мес</strong>.</li>
+                    <li>Срок окупаемости ИТ: <span class="highlight">6 — 10 месяцев</span>.</li>
+                </ul>
+            </div>
+            <div class="slide-number">11 / 15</div>
+        </div>
+
+        <!-- Слайд 12 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Преимущества решения</h2>
+                <ul>
+                    <li><span class="highlight">Мощность:</span> Сборки i9 обеспечивают мгновенный отклик систем.</li>
+                    <li><span class="highlight">Безопасность:</span> Изолированные сети и лицензионная защита.</li>
+                    <li><span class="highlight">Надежность:</span> Система бесперебойного питания критических узлов.</li>
+                    <li><span class="highlight">Рост:</span> Сеть рассчитана на увеличение штата в 2 раза.</li>
+                </ul>
+            </div>
+            <div class="slide-number">12 / 15</div>
+        </div>
+
+        <!-- Слайд 13 -->
+        <div class="slide">
+            <div class="content">
+                <h2>Итоговые выводы</h2>
+                <p style="font-size: 2.2em; max-width: 1000px;">Разработанная ИТ-инфраструктура ООО «СерверГид» является оптимальным фундаментом для старта бизнеса. Выбранное оборудование гарантирует высокую скорость обработки заказов и надежность хранения данных компании.</p>
+            </div>
+            <div class="slide-number">13 / 15</div>
+        </div>
+
+        <!-- Слайд 14 (Контакты) -->
+        <div class="slide">
+            <div class="content">
+                <h2>Наши контакты</h2>
+                <div class="contact-box">
+                    <div class="contact-line"><span class="contact-label">TEL:</span> 8 (999) XXX XX XX</div>
+                    <div class="contact-line"><span class="contact-label">MAIL:</span> ServerGuid@gmail.com</div>
+                    <div class="contact-line"><span class="contact-label">TG:</span> @ServGuid</div>
+                </div>
+            </div>
+            <div class="slide-number">14 / 15</div>
+        </div>
+
+        <!-- Слайд 15 -->
+        <div class="slide">
+            <div class="content" style="text-align: center;">
+                <h1 style="font-size: 8em; color: white;">СПАСИБО!</h1>
+                <p style="font-size: 2.5em; color: #f97316; font-weight: 800; margin-top: 20px;">МЫ ГОТОВЫ К ЗАПУСКУ</p>
+            </div>
+            <div class="slide-number">15 / 15</div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        // Автоматическая подгрузка фонов background1 - background15
+        slides.forEach((slide, index) => {
+            const bgNum = index + 1;
+            const exts = ['jpg', 'png', 'jpeg', 'webp'];
+            let found = false;
+
+            exts.forEach(ext => {
+                if (!found) {
+                    const img = new Image();
+                    img.onload = () => {
+                        const div = document.createElement('div');
+                        div.className = 'slide-bg';
+                        div.style.background = `url('background${bgNum}.${ext}') center/cover no-repeat`;
+                        slide.insertBefore(div, slide.firstChild);
+                        found = true;
+                    };
+                    img.src = `background${bgNum}.${ext}`;
+                }
+            });
+        });
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        document.body.addEventListener('click', () => showSlide(currentSlide + 1));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') showSlide(currentSlide + 1);
+            else if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+        });
+    </script>
+</body>
+</html>
